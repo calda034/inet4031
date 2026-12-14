@@ -1,0 +1,53 @@
+Evidence snapshot 20261214T025523Z
+Repo: /home/calda/inet4031
+
+$ date -u
+Mon Dec 14 02:55:23 AM UTC 2026
+
+$ kubectl get nodes -o wide
+NAME    STATUS   ROLES           AGE   VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION             CONTAINER-RUNTIME
+calda   Ready    control-plane   72d   v1.36.5+k3s1   192.168.64.10   <none>        Ubuntu 26.04.1 LTS   7.0.0-43-generic (arm64)   containerd://2.3.4-k3s1.36
+
+$ kubectl get deploy,svc,pods -o wide
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS    IMAGES                                                  SELECTOR
+deployment.apps/db            1/1     1            1           66d   db            postgres:16                                             app=db
+deployment.apps/db-exporter   1/1     1            1           37d   db-exporter   quay.io/prometheuscommunity/postgres-exporter:v0.20.1   app=db-exporter
+deployment.apps/web           1/1     1            1           66d   web           docker.io/library/week-4-web:v2                         app=web
+
+NAME                  TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/db            ClusterIP   10.43.251.154   <none>        5432/TCP   66d   app=db
+service/db-exporter   ClusterIP   10.43.236.190   <none>        9187/TCP   37d   app=db-exporter
+service/kubernetes    ClusterIP   10.43.0.1       <none>        443/TCP    72d   <none>
+service/web           ClusterIP   10.43.223.66    <none>        8080/TCP   66d   app=web
+
+NAME                               READY   STATUS    RESTARTS      AGE   IP           NODE    NOMINATED NODE   READINESS GATES
+pod/db-68dc786d-hh676              1/1     Running   0             15m   10.42.0.90   calda   <none>           <none>
+pod/db-exporter-5bd684db7b-6ctm5   1/1     Running   2 (75m ago)   37d   10.42.0.75   calda   <none>           <none>
+pod/web-7b876d4578-5mhnz           1/1     Running   0             14m   10.42.0.91   calda   <none>           <none>
+
+$ kubectl get networkpolicy,hpa,pdb
+NAME                                         POD-SELECTOR   AGE
+networkpolicy.networking.k8s.io/db-clients   app=db         37d
+
+$ kubectl top pods
+NAME                           CPU(cores)   MEMORY(bytes)   
+db-68dc786d-hh676              15m          40Mi            
+db-exporter-5bd684db7b-6ctm5   1m           7Mi             
+web-7b876d4578-5mhnz           5m           32Mi            
+
+$ kubectl top nodes
+NAME    CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+calda   153m         7%       1419Mi          41%         
+
+$ curl http://10.43.223.66:8080/health
+200
+
+$ curl http://localhost:8080/health
+200
+
+$ tail -5 ~/deploy.log
+2026-12-14 02:46:01 up to date at 332c70c
+2026-12-14 02:48:01 up to date at 332c70c
+2026-12-14 02:50:02 up to date at 332c70c
+2026-12-14 02:52:01 up to date at 332c70c
+2026-12-14 02:54:02 up to date at 332c70c
