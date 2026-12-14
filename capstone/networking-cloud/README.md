@@ -1,14 +1,9 @@
 # Networking and Cloud
 
-Harborlight status page on one local k3s node. Web adds pods when traffic is about 3 times the baseline. The database stays at one pod.
+The Harborlight status page, on the one k3s VM. When the load is about 3 times the baseline, web adds pods. The database stays at 1.
 
-Read these in order:
+NOTES.md is from before I touched the replica count. CONTROLS.md has the 15 controls and the risk register. ARCHITECTURE.md follows one request from k6 to the database. RUNBOOK.md has the check commands and the rollback.
 
-1. `NOTES.md` is the baseline, taken before any scale change.
-2. `CONTROLS.md` is the 15 controls and the risk register.
-3. `ARCHITECTURE.md` is the path from k6 to the database.
-4. `RUNBOOK.md` is how to check the page and how to roll back.
-5. `evidence/README.md` is the saved command output, in phase order.
-6. `REBUILD-GAPS.md` is the rebuild log. A second VM was not built.
+The command output is under evidence/. Which folder is which is in evidence/README.md. REBUILD-GAPS.md is the week 13 log. I did not build a second VM.
 
-Also in this folder: `TOOL-VERSIONS.txt`, `collect-evidence.sh`, and the k6 scripts in `k6/`. The test results are `docs/qa-report-final.md`. The short reflection is `docs/final-sprint-retrospective.md`.
+TOOL-VERSIONS.txt and collect-evidence.sh are in this folder, and the load scripts are in k6/. The QA table is docs/qa-report-final.md. The reflection is docs/final-sprint-retrospective.md.
