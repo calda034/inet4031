@@ -4,6 +4,21 @@ Santiago Caldas Quiroga, INET 4031 (001), Fall 2026.
 
 This is the semester repo for the systems course. Each week gets its own folder. The remote is [calda034/inet4031](https://github.com/calda034/inet4031).
 
+## Capstone
+
+The final project is here. Track: Networking and Cloud. The app is the Harborlight status page on one local k3s node. Web adds pods when traffic is about 3 times the baseline. The database stays at one pod.
+
+The weekly labs are `week-3` through `week-10`. The capstone folder is the one to open for the final:
+
+- `capstone/networking-cloud/ARCHITECTURE.md` is the request path
+- `capstone/networking-cloud/RUNBOOK.md` is how to check it and recover it
+- `capstone/networking-cloud/CONTROLS.md` is the 15 controls and the risk register
+- `capstone/networking-cloud/evidence/` is the saved command output
+- `docs/qa-report-final.md` is the test results
+- Week 11 pull request: https://github.com/calda034/inet4031/pull/24
+
+How to run it is the section at the bottom of this file.
+
 ## week-3
 
 `week-3/app` is the Flask incident tracker, built and run as the `incident-tracker` image. The real key stays in `week-3/app/.env` and is not committed. Copy `.env.example` and fill that in locally before starting the container.
