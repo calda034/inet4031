@@ -149,7 +149,7 @@ resource "kubernetes_horizontal_pod_autoscaler_v2" "web" {
 
         target {
           type                = "Utilization"
-          average_utilization = 50
+          average_utilization = 30
         }
       }
     }
