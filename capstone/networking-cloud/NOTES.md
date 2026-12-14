@@ -12,4 +12,4 @@ How one request gets to the database:
 4. Service db sends it to the db pod at 10.42.0.90:5432.
 5. NetworkPolicy db-clients lets pods labeled app=web, and the db-exporter, reach the database on TCP 5432. k6 only talks to web, so that policy is not on the k6 hop.
 
-There is no Nginx on this VM. The raw numbers are in evidence/baseline.txt.
+There is no Nginx on this VM. The raw numbers are in evidence/2-baseline/baseline.txt.

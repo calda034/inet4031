@@ -13,7 +13,7 @@ The weekly labs are `week-3` through `week-10`. The capstone folder is the one t
 - `capstone/networking-cloud/ARCHITECTURE.md` is the request path
 - `capstone/networking-cloud/RUNBOOK.md` is how to check it and recover it
 - `capstone/networking-cloud/CONTROLS.md` is the 15 controls and the risk register
-- `capstone/networking-cloud/evidence/` is the saved command output
+- `capstone/networking-cloud/evidence/README.md` is the order of the saved output
 - `docs/qa-report-final.md` is the test results
 
 Start here: https://github.com/calda034/inet4031/tree/main/capstone/networking-cloud

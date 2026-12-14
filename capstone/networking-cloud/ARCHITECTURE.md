@@ -16,7 +16,7 @@ Checked on 2026-12-14, while three web pods were up.
 | db pod | db-68dc786d-hh676 | kubectl get pods -l app=db |
 | NetworkPolicy | db-clients | kubectl get networkpolicy. It selects app=db and allows TCP 5432 from app=web and app=db-exporter. |
 
-k6 is a program on the VM, not a pod, and it never opens port 5432. db-clients does not sit on the k6 hop. A port-forward to Service web also lands on web, not on the database, so it is not a test of this policy. The allow and deny test was done from pods. The output is evidence/netpol-before-after.txt.
+k6 is a program on the VM, not a pod, and it never opens port 5432. db-clients does not sit on the k6 hop. A port-forward to Service web also lands on web, not on the database, so it is not a test of this policy. The allow and deny test was done from pods. The output is evidence/6-network/netpol-before-after.txt.
 
 ```mermaid
 flowchart LR
@@ -33,14 +33,14 @@ flowchart LR
 
 The baseline was 1 web pod at about 3.0 requests/s. The depot case is about 3 times that, 9 requests/s.
 
-- HPA web, minimum 2, maximum 3, CPU target 30 percent of the 50m request. At a 50 percent target the same 9 requests/s run stayed at 2 pods. At 30 percent it went from 2 to 3. The trace is evidence/hpa-over-time.txt.
-- PodDisruptionBudget web, minAvailable 1. It limits a drain. It does not stop kubectl delete pod. This VM has one node, so a drain would take web and the database down together. evidence/pdb.txt says that.
+- HPA web, minimum 2, maximum 3, CPU target 30 percent of the 50m request. At a 50 percent target the same 9 requests/s run stayed at 2 pods. At 30 percent it went from 2 to 3. The trace is evidence/5-scale/02-hpa-over-time.txt.
+- PodDisruptionBudget web, minAvailable 1. It limits a drain. It does not stop kubectl delete pod. This VM has one node, so a drain would take web and the database down together. evidence/5-scale/05-pdb.txt says that.
 - Rolling update maxSurge 1 and maxUnavailable 0, so a new web pod can become Ready before an old one is taken away.
 - lifecycle ignore_changes on the web replica count, so the next deploy does not put the count back to the number in the file.
-- Image tag v3, same build as v2, imported into k3s before the pull request. The drill rolled v2 to v3 through the deploy gate and deleted one web pod. k6 stayed at 9 requests/s for 6 minutes with 0.00 percent failed. evidence/drill.txt.
+- Image tag v3, same build as v2, imported into k3s before the pull request. The drill rolled v2 to v3 through the deploy gate and deleted one web pod. k6 stayed at 9 requests/s for 6 minutes with 0.00 percent failed. evidence/5-scale/06-drill.txt.
 - The database is still 1 pod. It was not scaled.
 
-Memory: the baseline web pod limit is 256Mi. Maximum 3 replicas, plus one extra pod during the surge, is 4 pods, which is 3 past the baseline. 3 x 256Mi = 768Mi. The debug pod used for the network test had a 64Mi limit and was deleted. evidence/memory-budget.txt.
+Memory: the baseline web pod limit is 256Mi. Maximum 3 replicas, plus one extra pod during the surge, is 4 pods, which is 3 past the baseline. 3 x 256Mi = 768Mi. The debug pod used for the network test had a 64Mi limit and was deleted. evidence/5-scale/01-memory-budget.txt.
 
 ## The policy test
 
