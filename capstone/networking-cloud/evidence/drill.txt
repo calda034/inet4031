@@ -1,0 +1,15 @@
+k6 start: Mon Dec 14 03:17:21 AM UTC 2026
+merge: Mon Dec 14 03:17:26 AM UTC 2026
+waiting for gate on 39d09ae5970c7eb41898f8db5b2cc16649f76320
+rollout start: Mon Dec 14 03:18:12 AM UTC 2026
+pod delete: web-7b876d4578-5mhnz at Mon Dec 14 03:18:59 AM UTC 2026
+rollout end: Mon Dec 14 03:18:59 AM UTC 2026
+NAME                   READY   STATUS        RESTARTS   AGE   IP           NODE    NOMINATED NODE   READINESS GATES
+web-6fd95444b5-42dvq   1/1     Running       0          23s   10.42.0.96   calda   <none>           <none>
+web-6fd95444b5-bm79d   1/1     Running       0          34s   10.42.0.95   calda   <none>           <none>
+web-6fd95444b5-vz88v   1/1     Running       0          45s   10.42.0.94   calda   <none>           <none>
+web-7b876d4578-5mhnz   1/1     Terminating   0          38m   10.42.0.91   calda   <none>           <none>
+web-7b876d4578-fbrhj   1/1     Terminating   0          15m   10.42.0.92   calda   <none>           <none>
+k6 end: Mon Dec 14 03:23:21 AM UTC 2026
+drill: p95 9 ms | 9.0 requests/s | 0.00% failed | count 3241
+pass

@@ -1,0 +1,14 @@
+PDB before the 3x run. Replica count is the HPA minimum of 2.
+Mon Dec 14 03:03:38 AM UTC 2026
+NAME   MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+web    1               N/A               1                     44s
+Name:           web
+Namespace:      default
+Min available:  1
+Selector:       app=web
+Status:
+    Allowed disruptions:  1
+    Current:              2
+    Desired:              1
+    Total:                2
+Events:                   <none>
