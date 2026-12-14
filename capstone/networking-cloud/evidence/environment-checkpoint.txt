@@ -1,0 +1,50 @@
+Phase 1 environment checkpoint
+
+Postgres would not become Ready. The entrypoint sat on gosu and never opened port 5432, so web stayed down and curl to localhost:8080 returned 000.
+Ubuntu 26.04 AppArmor was blocking signals inside the container. I set kernel.apparmor_restrict_unprivileged_unconfined=0 in /etc/sysctl.d/90-k3s-apparmor.conf and started the db pod again.
+db is 1/1 Ready and web is 1/1 Running. localhost:8080 is a port-forward to the web Service. The Service itself answers on its cluster address.
+
+=== date ===
+Mon Dec 14 02:43:07 AM UTC 2026
+=== kubectl get nodes -o wide ===
+NAME    STATUS   ROLES           AGE   VERSION        INTERNAL-IP     EXTERNAL-IP   OS-IMAGE             KERNEL-VERSION             CONTAINER-RUNTIME
+calda   Ready    control-plane   72d   v1.36.5+k3s1   192.168.64.10   <none>        Ubuntu 26.04.1 LTS   7.0.0-43-generic (arm64)   containerd://2.3.4-k3s1.36
+=== kubectl get deploy,svc,pods -n default ===
+NAME                          READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/db            1/1     1            1           66d
+deployment.apps/db-exporter   1/1     1            1           37d
+deployment.apps/web           1/1     1            1           66d
+
+NAME                  TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/db            ClusterIP   10.43.251.154   <none>        5432/TCP   66d
+service/db-exporter   ClusterIP   10.43.236.190   <none>        9187/TCP   37d
+service/kubernetes    ClusterIP   10.43.0.1       <none>        443/TCP    72d
+service/web           ClusterIP   10.43.223.66    <none>        8080/TCP   66d
+
+NAME                               READY   STATUS    RESTARTS      AGE
+pod/db-68dc786d-hh676              1/1     Running   0             3m31s
+pod/db-exporter-5bd684db7b-6ctm5   1/1     Running   2 (63m ago)   37d
+pod/web-7b876d4578-5mhnz           1/1     Running   0             2m40s
+=== kubectl get networkpolicy -n default ===
+NAME         POD-SELECTOR   AGE
+db-clients   app=db         37d
+=== kubectl get pods -n monitoring ===
+NAME                                             READY   STATUS    RESTARTS      AGE
+prometheus-kube-state-metrics-86f6b846bf-xzkvn   1/1     Running   4 (63m ago)   65d
+prometheus-prometheus-node-exporter-cf765        1/1     Running   4 (63m ago)   65d
+prometheus-server-6944b769c9-s8c7t               2/2     Running   6 (63m ago)   54d
+=== curl http://localhost:8080 ===
+200
+=== curl http://localhost:8080/health ===
+200
+=== curl http://10.43.223.66:8080/health ===
+200
+=== kubectl top nodes ===
+NAME    CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+calda   73m          3%       1550Mi          45%         
+=== tail -5 ~/deploy.log ===
+2026-12-14 02:34:01 up to date at 332c70c
+2026-12-14 02:36:01 up to date at 332c70c
+2026-12-14 02:38:01 up to date at 332c70c
+2026-12-14 02:40:02 up to date at 332c70c
+2026-12-14 02:42:01 up to date at 332c70c
