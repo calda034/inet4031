@@ -7,6 +7,15 @@ resource "kubernetes_deployment_v1" "web" {
   spec {
     replicas = 1
 
+    strategy {
+      type = "RollingUpdate"
+
+      rolling_update {
+        max_surge       = 1
+        max_unavailable = 0
+      }
+    }
+
     selector {
       match_labels = { app = "web" }
     }
@@ -95,6 +104,11 @@ resource "kubernetes_deployment_v1" "web" {
 
   # web does not reference anything from the db Deployment, so state the order explicitly.
   depends_on = [kubernetes_deployment_v1.db]
+
+  # The HPA owns the replica count after the first apply.
+  lifecycle {
+    ignore_changes = [spec[0].replicas]
+  }
 }
 
 resource "kubernetes_service_v1" "web" {
@@ -108,6 +122,50 @@ resource "kubernetes_service_v1" "web" {
     port {
       port        = 8080
       target_port = 5000
+    }
+  }
+}
+
+resource "kubernetes_horizontal_pod_autoscaler_v2" "web" {
+  metadata {
+    name = "web"
+  }
+
+  spec {
+    min_replicas = 2
+    max_replicas = 3
+
+    scale_target_ref {
+      api_version = "apps/v1"
+      kind        = "Deployment"
+      name        = kubernetes_deployment_v1.web.metadata[0].name
+    }
+
+    metric {
+      type = "Resource"
+
+      resource {
+        name = "cpu"
+
+        target {
+          type                = "Utilization"
+          average_utilization = 50
+        }
+      }
+    }
+  }
+}
+
+resource "kubernetes_pod_disruption_budget_v1" "web" {
+  metadata {
+    name = "web"
+  }
+
+  spec {
+    min_available = 1
+
+    selector {
+      match_labels = { app = "web" }
     }
   }
 }
