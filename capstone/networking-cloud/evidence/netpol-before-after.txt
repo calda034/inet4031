@@ -1,0 +1,34 @@
+Result: with db-clients removed, a pod labeled app=dns-debug opened TCP to db port 5432, and a web pod did too. After db-clients was applied again, the debug pod got connection refused and the web pod still opened TCP. The debug pod was deleted. The policy is back.
+
+Test time: 2026-12-14 03:29:22 UTC
+Policy under test: db-clients (week-5/network.tf). It selects pods labeled app=db and allows TCP 5432 only from app=web and app=db-exporter.
+web pod used: web-6fd95444b5-42dvq
+debug pod: dns-debug (label app=dns-debug, image week-4-web:v3 already on the node)
+
+=== BEFORE: db-clients deleted ===
+--- denied-client candidate, label app=dns-debug, to db:5432 ---
+tcp open
+--- allowed client, app=web, to db:5432 ---
+tcp open
+
+=== AFTER: db-clients applied again ===
+--- app=dns-debug to db:5432 (expect blocked) ---
+Traceback (most recent call last):
+  File "<string>", line 2, in <module>
+  File "/usr/local/lib/python3.12/socket.py", line 865, in create_connection
+    raise exceptions[0]
+  File "/usr/local/lib/python3.12/socket.py", line 850, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+command terminated with exit code 1
+--- app=web to db:5432 (expect open) ---
+tcp open
+
+=== DNS from the debug pod ===
+[(<AddressFamily.AF_INET: 2>, <SocketKind.SOCK_STREAM: 1>, 6, '', ('10.43.251.154', 5432)), (<AddressFamily.AF_INET: 2>, <SocketKind.SOCK_DGRAM: 2>, 17, '', ('10.43.251.154', 5432)), (<AddressFamily.AF_INET: 2>, <SocketKind.SOCK_RAW: 3>, 0, '', ('10.43.251.154', 5432))]
+=== DNS from the web pod ===
+[(<AddressFamily.AF_INET: 2>, <SocketKind.SOCK_STREAM: 1>, 6, '', ('10.43.251.154', 5432)), (<AddressFamily.AF_INET: 2>, <SocketKind.SOCK_DGRAM: 2>, 17, '', ('10.43.251.154', 5432)), (<AddressFamily.AF_INET: 2>, <SocketKind.SOCK_RAW: 3>, 0, '', ('10.43.251.154', 5432))]
+=== policy is back ===
+NAME         POD-SELECTOR   AGE
+db-clients   app=db         4s
+debug pod deleted
