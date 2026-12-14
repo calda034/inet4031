@@ -1,0 +1,4 @@
+The web PodDisruptionBudget asks Kubernetes to keep at least 1 web pod up when it evicts pods on purpose, for example during a drain. It does not stop kubectl delete pod. This VM has one node. Draining that node would take web and the database down together, so the budget does not survive a dead machine. What kept the page up in the drill was the extra web pods and the readiness check.
+
+pdb-before.txt is the budget at 2 web pods, before the 3x run.
+pdb-scaled.txt is the same budget at 3 web pods, during that run.

@@ -1,0 +1,141 @@
+Result: replicas went from 2 to 3 while k6 held 9.0 requests/s. p95 was 8 ms. 0% failed.
+
+3x load, 9 requests/s for 5 minutes. HPA target is 30% of the 50m CPU request.
+Started Mon Dec 14 03:11:02 AM UTC 2026
+Mon Dec 14 03:11:02 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 11%/30%   2         3         2          8m7s
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+
+Mon Dec 14 03:11:17 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 21%/30%   2         3         2          8m22s
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+
+Mon Dec 14 03:11:32 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 29%/30%   2         3         2          8m37s
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+
+Mon Dec 14 03:11:48 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 38%/30%   2         3         2          8m53s
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 0/1 Running
+
+Mon Dec 14 03:12:03 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 49%/30%   2         3         3          9m8s
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:12:18 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 44%/30%   2         3         3          9m23s
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:12:33 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 42%/30%   2         3         3          9m38s
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:12:48 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 35%/30%   2         3         3          9m53s
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:13:04 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 38%/30%   2         3         3          10m
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:13:19 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 34%/30%   2         3         3          10m
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:13:34 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 36%/30%   2         3         3          10m
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:13:49 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 37%/30%   2         3         3          10m
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:14:04 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 37%/30%   2         3         3          11m
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:14:20 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 41%/30%   2         3         3          11m
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:14:35 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 35%/30%   2         3         3          11m
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:14:50 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 36%/30%   2         3         3          11m
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:15:05 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 37%/30%   2         3         3          12m
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:15:20 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 35%/30%   2         3         3          12m
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:15:36 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 38%/30%   2         3         3          12m
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
+Mon Dec 14 03:15:51 AM UTC 2026
+NAME   REFERENCE        TARGETS        MINPODS   MAXPODS   REPLICAS   AGE
+web    Deployment/web   cpu: 36%/30%   2         3         3          12m
+web-7b876d4578-5mhnz 1/1 Running
+web-7b876d4578-fbrhj 1/1 Running
+web-7b876d4578-j8gg8 1/1 Running
+
