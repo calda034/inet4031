@@ -1,6 +1,6 @@
 # Networking and Cloud
 
-The Harborlight status page, on one virtual machine. The web side can add more copies when traffic goes up. The database stays as one copy.
+The status page, on one virtual machine. The web side can add more copies when traffic goes up. The database stays as one copy.
 
 1. NOTES.md. What the page looked like before those changes.
 2. CONTROLS.md. The checks, and the risks before and after.
