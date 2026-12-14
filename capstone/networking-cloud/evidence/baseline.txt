@@ -1,0 +1,19 @@
+Baseline before any scaling change.
+Test: week-10/smoke-test.js
+How: ./week-10/run-k6.sh week-10/smoke-test.js baseline
+Target: web Service http://10.43.223.66:8080
+Load: 3 virtual users for 1 minute, with a 1 second pause between requests.
+
+baseline: p50 9 ms | p95 13 ms | 3.0 requests/s | 0.0% failed | 1 KB per response
+http_reqs: 180 (2.97/s)
+http_req_failed: 0.00% (0 out of 180)
+http_req_duration p95: 13.13 ms
+Thresholds: all passed.
+
+kubectl top pods
+db                 20m   40Mi
+db-exporter         1m    8Mi
+web                23m   32Mi
+
+kubectl top nodes
+calda   106m   5%   1420Mi   42%
