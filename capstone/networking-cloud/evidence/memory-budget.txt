@@ -1,0 +1,7 @@
+Baseline web is 1 pod. Its memory limit is 256Mi.
+
+The HPA maxReplicas is 3, not 4. A rollout uses maxSurge 1, so the busiest moment is 4 web pods. That is 3 pods beyond the baseline.
+
+3 x 256Mi = 768Mi.
+
+The database stays at 1 pod. Nothing else is added. The budget is 768Mi.
