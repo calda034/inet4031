@@ -7,9 +7,9 @@ export KUBECONFIG="${KUBECONFIG:-$HOME/.kube/config}"
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
-mkdir -p capstone/networking-cloud/evidence
+mkdir -p capstone/networking-cloud/evidence/4-snapshot
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
-OUT="capstone/networking-cloud/evidence/collected-${STAMP}.txt"
+OUT="capstone/networking-cloud/evidence/4-snapshot/collected-${STAMP}.txt"
 
 run() {
   echo
