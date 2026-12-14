@@ -15,9 +15,10 @@ The weekly labs are `week-3` through `week-10`. The capstone folder is the one t
 - `capstone/networking-cloud/CONTROLS.md` is the 15 controls and the risk register
 - `capstone/networking-cloud/evidence/` is the saved command output
 - `docs/qa-report-final.md` is the test results
-- Week 11 pull request: https://github.com/calda034/inet4031/pull/24
 
-How to run it is the section at the bottom of this file.
+Start here: https://github.com/calda034/inet4031/tree/main/capstone/networking-cloud
+
+The saved demo output is in the `evidence` folder inside that link. How to run it is the section at the bottom of this file.
 
 ## week-3
 
